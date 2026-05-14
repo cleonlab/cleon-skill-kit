@@ -1,0 +1,62 @@
+[package]
+name = "cleon-skill-kit"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.78"
+description = "CLI and library for authoring, validating, and publishing Cleon Protocol skills."
+license = "MIT"
+authors = ["Cleon Labs <hello@cleonlab.com>"]
+homepage = "https://github.com/cleonlab/cleon-skill-kit"
+repository = "https://github.com/cleonlab/cleon-skill-kit"
+documentation = "https://docs.rs/cleon-skill-kit"
+keywords = ["cleon", "ai-agents", "skills", "web3", "cli"]
+categories = ["command-line-utilities", "cryptography"]
+readme = "README.md"
+
+[[bin]]
+name = "cleon-skill"
+path = "src/main.rs"
+
+[lib]
+name = "cleon_skill_kit"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1.0"
+thiserror = "1.0"
+clap = { version = "4.5", features = ["derive", "color"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+sha3 = "0.10"
+hex = "0.4"
+jsonschema = { version = "0.18", default-features = false, features = ["draft202012"] }
+regex = "1.11"
+semver = "1.0"
+toml = "0.8"
+# v0.2: publish/inspect-chain/from-mcp
+async-trait = "0.1"
+tokio = { version = "1.40", features = ["macros", "rt-multi-thread"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "multipart"] }
+url = "2.5"
+alloy = { version = "0.5", default-features = false, features = [
+    "std",
+    "contract",
+    "providers",
+    "rpc-types-eth",
+    "signers",
+    "signer-local",
+    "transport-http",
+    "reqwest-rustls-tls",
+    "network",
+] }
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.1"
+tempfile = "3.12"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "z"

@@ -1,0 +1,37 @@
+{
+  "schema_version": "cleon/skill/v1",
+  "id": "{{name}}",
+  "version": "0.1.0",
+  "category": "general",
+  "interface": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "query": { "type": "string", "minLength": 1 }
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "result": { "type": "string" }
+      },
+      "required": ["result"]
+    },
+    "errors": []
+  },
+  "permissions": {
+    "scopes": ["read"],
+    "risk_class": 0
+  },
+  "execution": {
+    "endpoint_pattern": "https://skills.example.com/{{name}}",
+    "max_latency_ms": 5000,
+    "deterministic": false
+  },
+  "metadata": {
+    "publisher": "0x0000000000000000000000000000000000000000",
+    "published_at": 0
+  }
+}
